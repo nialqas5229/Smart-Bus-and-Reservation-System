@@ -1,0 +1,277 @@
+Jani agar **11:30 tak viva hai**, to random testing mat karo. Sirf woh test cases run karo jo examiner ke samne project ko prove kar dein.
+
+# 🔥 Priority 1 (Must Pass)
+
+## TC-01 Registration
+
+**Steps**
+
+1. Register new user.
+2. Login.
+
+**Expected**
+
+* User table me record create.
+* Login successful.
+* Dashboard open.
+* Loading overlay show.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-02 Search Bus
+
+**Steps**
+
+```text
+Islamabad → Lahore
+Date: 11 June
+```
+
+Search.
+
+**Expected**
+
+* Schedules display.
+* No crash.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-03 Seat Selection
+
+**Steps**
+
+* Select bus.
+* Select seat.
+
+**Expected**
+
+* Seat highlighted.
+* Continue button enabled.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-04 Passenger Details
+
+**Steps**
+
+* Enter Name
+* CNIC
+* Phone
+* Gender
+
+**Expected**
+
+* Validation works.
+* Analyzer runs.
+* No exception.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-05 Wallet Payment
+
+**Steps**
+
+* Confirm payment.
+
+**Expected**
+
+* Wallet deduct.
+* Payment record create.
+* Booking Confirmed.
+
+**Database**
+
+```sql
+SELECT * FROM payment
+ORDER BY payment_id DESC;
+```
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-06 My Booking
+
+**Expected**
+
+* Booking visible.
+* Correct route.
+* Correct seat.
+* Correct amount.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+# 🔥 Priority 2
+
+## TC-07 View Details
+
+**Expected**
+
+* Details open.
+* Passenger info visible.
+* Back button works.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-08 PDF Download
+
+**Expected**
+
+* PDF generated.
+* Not empty.
+* Contains booking data.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-09 Notification
+
+**Database**
+
+```sql
+SELECT *
+FROM notification
+ORDER BY created_at DESC;
+```
+
+**Expected**
+
+* UI notifications match database.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-10 Cancel Booking
+
+**Expected**
+
+* Confirmation dialog.
+* Refund.
+* Status Cancelled.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+# 🔥 Priority 3
+
+## TC-11 Modification
+
+**Expected**
+
+* Change route.
+* Change seat.
+* Save.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-12 Reload Test
+
+After:
+
+* Booking
+* Modification
+* Cancellation
+
+Expected:
+
+* My Bookings refresh automatically.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-13 Wallet Transaction
+
+```sql
+SELECT *
+FROM wallet_transactions
+ORDER BY transaction_date DESC;
+```
+
+Expected:
+
+* Every deduction/refund recorded.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+# 🔥 Priority 4
+
+## TC-14 Notification Actions
+
+* Mark Read
+* Mark All Read
+* Delete
+* Clear All
+
+Expected:
+
+* Database update.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+## TC-15 Logout Test
+
+Expected:
+
+* State clear.
+* Re-login fresh session.
+
+**Result**
+☐ Pass ☐ Fail
+
+---
+
+# Viva Demo Flow (5 Minutes)
+
+Examiner ko ye dikhao:
+
+```text
+1. Login
+2. Search Bus
+3. Seat Selection
+4. Passenger Details
+5. Wallet Payment
+6. Booking Confirmation
+7. My Bookings
+8. View Details
+9. Notification
+10. PDF Download
+11. Logout
+```
+
+Agar ye flow pass ho gaya aur koi exception nahi aayi, to viva ke liye project ka core functionality prove ho jayegi. Sab se pehle **TC-01 se TC-10** complete karo; baqi time bache to TC-11 onward.
